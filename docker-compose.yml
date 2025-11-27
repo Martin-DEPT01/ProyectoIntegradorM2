@@ -1,0 +1,16 @@
+services:
+  db_postgreSQL:
+    image: postgres #:17.6
+    container_name: ecommerce-container
+    restart: always
+    environment:
+      POSTGRES_USER: martin
+      POSTGRES_PASSWORD: martin
+      # POSTGRES_DB: supermercado_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata-ecommerce:/var/lib/postgresql # en las version 18+ falla al generar volumen en /var/lib/postgresql/data
+
+  pgdata-ecommerce:
+    name: pgdata-ecommerce
